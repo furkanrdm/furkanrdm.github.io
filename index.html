@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kişisel Portfolyo - Bilgisayar Mühendisliği Öğrencisi</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo"></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Ana Sayfa</a></li>
+                    <li><a href="#about">Hakkımda</a></li>
+                    <li><a href="#projects">Projelerim</a></li>
+                    <li><a href="#skills">Yetenekler</a></li>
+                    <li><a href="#experience">Deneyim & Eğitim</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content reveal">
+                <p class="greeting">Merhaba, ben</p>
+                <h1 class="name">Furkan ERDEM</h1>
+                <h2 class="title">Bilgisayar Mühendisliği Öğrencisi | <span class="highlight">Yazılım ve Oyun Geliştirme</span></h2>
+                <p class="description">
+                    Yenilikçi yazılım çözümleri üretmeye ve etkileşimli oyunlar geliştirmeye odaklanan tutkulu bir mühendislik öğrencisiyim. Problemleri çözmeyi seviyor ve her satır kodda kendimi geliştirmeyi amaçlıyorum.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">Projelerim <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-secondary">İletişim</a>
+                    <a href="https://github.com/furkanrdm" target="_blank" class="btn btn-icon"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#about">
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container">
+            <h2 class="section-title reveal-fade">Hakkımda</h2>
+            <div class="about-content">
+                <div class="about-text reveal-left">
+                    <p>
+                        Bilgisayar Mühendisliği öğrencisi olarak yazılım geliştirme ve problem çözme üzerine kendimi geliştirmeye çalışıyorum. Özellikle <strong>algoritmalar</strong>, <strong>veri yapıları</strong> ve yazılım geliştirme konularına ilgi duyuyorum. Bunun yanında <strong>Unity</strong> kullanarak oyun geliştirme üzerine projeler üretmeyi seviyorum.
+                    </p>
+                    <p>
+                        Yazılım geliştirirken en çok hoşuma giden şey karmaşık bir problemi adım adım çözmek ve çalışan bir sistem ortaya çıkarmak. Hem bireysel çalışmalarda hem de <strong>ekip projelerinde</strong> sorumluluk alarak kendimi geliştirmeye devam ediyorum. Yeni teknolojiler öğrenmek ve farklı projeler üzerinde çalışmak benim için önemli bir motivasyon kaynağı.
+                    </p>
+                </div>
+                <div class="about-stats reveal-right">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>Problem Çözücü</h3>
+                        <p>Analitik düşünce odaklı</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <h3>Oyun Geliştirici</h3>
+                        <p>Unity ve C# uzmanı</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-users"></i>
+                        <h3>Takım Oyuncusu</h3>
+                        <p>İletişime ve paylaşıma açık</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section bg-alt">
+        <div class="container">
+            <h2 class="section-title reveal-fade">Projelerim</h2>
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card reveal-up" style="transition-delay: 0ms;">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <i class="fa-regular fa-folder project-folder"></i>
+                        </div>
+                        <h3>EcoAI – Çevre Bilinci Oyunlaştırma Projesi</h3>
+                        <p>Unity ve C# kullanılarak geliştirilen, kullanıcıların çevre bilinci kazanmasını amaçlayan oyun tabanlı bir proje. Görev sistemi, ödül mekanikleri ve kullanıcı etkileşimine dayalı bir eğitsel yapı içeriyor.</p>
+                        <ul class="project-tech">
+                            <li>Unity</li>
+                            <li>C#</li>
+                            <li>Oyunlaştırma</li>
+                        </ul>
+                    </div>
+                    <div class="project-action">
+                        <a href="https://github.com/furkanrdm" target="_blank" class="btn btn-outline btn-full">Detaylar</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card reveal-up" style="transition-delay: 150ms;">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <i class="fa-regular fa-folder project-folder"></i>
+                        </div>
+                        <h3>2D Bilardo Oyunu</h3>
+                        <p>Unity oyun motoru kullanılarak geliştirilen 2 boyutlu bilardo oyunu. Gerçekçi top fiziği, hassas nişan alma, vuruş kuvveti mekanikleri ve dinamik bir skor sistemi gibi özellikler barındırıyor.</p>
+                        <ul class="project-tech">
+                            <li>Unity 2D</li>
+                            <li>C#</li>
+                            <li>Physics2D</li>
+                        </ul>
+                    </div>
+                    <div class="project-action">
+                        <a href="https://github.com/furkanrdm" target="_blank" class="btn btn-outline btn-full">Detaylar</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card reveal-up" style="transition-delay: 300ms;">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <i class="fa-regular fa-folder project-folder"></i>
+                        </div>
+                        <h3>Kişisel Portfolyo Web Sitesi</h3>
+                        <p>Yazılım projelerini, teknik yetkinlikleri ve sektörel deneyimleri sergilemek amacıyla özel olarak tasarlanıp geliştirilen modern, duyarlı (responsive) web portfolyo sitesi.</p>
+                        <ul class="project-tech">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </div>
+                    <div class="project-action">
+                        <a href="https://github.com/furkanrdm" target="_blank" class="btn btn-outline btn-full">Detaylar</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section">
+        <div class="container">
+            <h2 class="section-title reveal-fade">Yetenekler</h2>
+            <div class="skills-container">
+                
+                <div class="skill-category reveal-left">
+                    <h3>Programlama Dilleri</h3>
+                    <div class="skill-bar-container">
+                        <div class="skill-info">
+                            <span>C#</span>
+                            <span>İleri</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-info">
+                            <span>Python</span>
+                            <span>Orta</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 70%;"></div></div>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-info">
+                            <span>JavaScript</span>
+                            <span>Orta</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 70%;"></div></div>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-info">
+                            <span>C</span>
+                            <span>Orta</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-info">
+                            <span>SQL</span>
+                            <span>Orta</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 60%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="skills-right reveal-right">
+                    <div class="skill-category tags-category">
+                        <h3>Teknolojiler & Araçlar</h3>
+                        <div class="tags">
+                            <span class="tag"><i class="fa-brands fa-unity"></i> Unity</span>
+                            <span class="tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+                            <span class="tag"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                            <span class="tag"><i class="fa-brands fa-git-alt"></i> Git</span>
+                            <span class="tag"><i class="fa-brands fa-github"></i> GitHub</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category tags-category mt-4">
+                        <h3>Yetkinlikler & İlgi Alanları</h3>
+                        <div class="tags">
+                            <span class="tag accent">Problem Çözme</span>
+                            <span class="tag accent">Algoritmalar</span>
+                            <span class="tag accent">Veri Yapıları</span>
+                            <span class="tag accent">Oyun Geliştirme</span>
+                            <span class="tag accent">OOP</span>
+                            <span class="tag accent">Takım Çalışması</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="timeline-section section bg-alt">
+        <div class="container">
+            <h2 class="section-title reveal-fade">Deneyim & Eğitim</h2>
+            
+            <div class="timeline">
+                
+                <!-- Education Item -->
+                <div class="timeline-item reveal-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Devam Ediyor (4. Sınıf)</span>
+                        <h3>Bilgisayar Mühendisliği</h3>
+                        <h4>Bandırma Onyedi Eylül Üniversitesi</h4>
+                        <p>Algoritmalar, veri yapıları, nesne yönelimli programlama, veritabanı yönetim sistemleri ve yazılım mühendisliği gibi temel bilgisayar bilimleri alanlarında akademik eğitim.</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item -->
+                <div class="timeline-item reveal-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Yaz 2025</span>
+                        <h3>Bilgi İşlem Stajyeri</h3>
+                        <h4>İzmit Belediyesi</h4>
+                        <p>Bir ay süren staj programı kapsamında bilgi işlem biriminde görev alındı. Kurum içi teknik destek sağlandı, sistem takibi yapıldı, yazılım kurulumları gerçekleştirildi ve temel ağ ile donanım işlemlerine aktif olarak destek verildi.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+        <div class="container">
+            <h2 class="section-title reveal-fade">İletişim</h2>
+            <div class="contact-container">
+                
+                <div class="contact-info reveal-left">
+                    <h3>Bana Ulaşın</h3>
+                    <p>Projeler, iş teklifleri veya sadece tanışmak için bana ulaşabilirsiniz. Mesajlarınıza en kısa sürede dönüş yapacağım.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <h4>E-posta</h4>
+                                <a href="mailto:erdemfurkaan@gmail.com">erdemfurkaan@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fa-brands fa-linkedin"></i>
+                            <div>
+                                <h4>LinkedIn</h4>
+                                <a href="https://www.linkedin.com/in/furkanerdemm" target="_blank">linkedin.com/in/furkanerdemm</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fa-brands fa-github"></i>
+                            <div>
+                                <h4>GitHub</h4>
+                                <a href="https://github.com/furkanrdm" target="_blank">github.com/furkanrdm</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; <span id="year">YYYY</span> - Tüm hakları saklıdır.</p>
+            <p class="footer-credit">Tasarım & Geliştirme: Furkan ERDEM</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
