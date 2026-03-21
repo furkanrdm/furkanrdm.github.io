@@ -1,31 +1,34 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // Set Current Year in Footer
+    // Yıl Güncelleme (Footer)
     const yearSpan = document.getElementById('year');
     if (yearSpan) {
         yearSpan.textContent = new Date().getFullYear();
     }
 
-    // Mobile Navigation Toggle
+    // Mobil Menü (Hamburger)
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
 
-    if (hamburger) {
+    if (hamburger && navLinks) {
         hamburger.addEventListener('click', () => {
             hamburger.classList.toggle('active');
             navLinks.classList.toggle('active');
+            const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-expanded', !isExpanded);
+        });
+
+        // Linke tıklanınca menüyü kapat
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
         });
     }
 
-    // Close mobile menu when a link is clicked
-    document.querySelectorAll('.nav-links li a').forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-        });
-    });
-
-    // Sticky Header & Active Link Highlighting on Scroll
+    // Header Kaydırma Efekti & Menü Aktifliği (Scroll Spy)
     const header = document.getElementById('header');
     const sections = document.querySelectorAll('section');
     const navItems = document.querySelectorAll('.nav-links li a');
@@ -33,74 +36,125 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         let current = '';
         
-        // Sticky Header
+        // Header Arkaplan
         if (window.scrollY > 50) {
             header.classList.add('scrolled');
         } else {
             header.classList.remove('scrolled');
         }
 
-        // Active Link Highlighting
+        // Bulunulan bölümü tespit etme
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (scrollY >= (sectionTop - 150)) {
+            if (scrollY >= (sectionTop - 200)) {
                 current = section.getAttribute('id');
             }
         });
 
+        // Aktif Navbar Linkini Güncelleme
         navItems.forEach(item => {
             item.classList.remove('active');
-            if (item.getAttribute('href').includes(current)) {
+            if (item.getAttribute('href').includes(current) && current !== '') {
                 item.classList.add('active');
             }
         });
     });
 
-    // Intersection Observer for Scroll Animations
+    // Sayfa Kaydırdıkça Elemanları Gösterme (Intersection Observer - Scroll Reveal)
+    const revealElements = document.querySelectorAll('.reveal-up');
     const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15 // Trigger when 15% of the element is visible
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
     };
 
-    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-fade, .reveal-up');
-    
-    const elementObserver = new IntersectionObserver((entries, observer) => {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
-                
-                // If the element is the skills container, trigger progress bar animation
-                if (entry.target.classList.contains('skill-category') || entry.target.closest('.skills-container')) {
-                    const progressBars = entry.target.querySelectorAll('.skill-progress');
-                    progressBars.forEach(bar => {
-                        bar.classList.add('animated');
-                    });
-                }
-                
-                // Optional: Unobserve after revealing to animate only once
-                observer.unobserve(entry.target);
+                observer.unobserve(entry.target); // Animasyon 1 kere çalışsın
             }
         });
     }, observerOptions);
 
-    revealElements.forEach(element => {
-        elementObserver.observe(element);
-    });
+    revealElements.forEach(el => revealObserver.observe(el));
 
-    // Specifically observe skill bars if they aren't caught by the reveal elements
-    const skillBars = document.querySelectorAll('.skill-progress');
-    const skillObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animated');
-                observer.unobserve(entry.target);
+    // İletişim Formu (Backend Bağlantısı / Fetch API)
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.querySelector('.submit-btn');
+    const btnText = document.querySelector('.btn-text');
+    const btnIcon = document.querySelector('.submit-btn i');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Honeypot Kontrolü (Spam botları gizli alanı doldurursa isteği engelle)
+            const honeypot = document.getElementById('honeypot').value;
+            if (honeypot) {
+                console.warn("Bot detected!");
+                return;
+            }
+
+            // Form Verileri
+            const formData = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                subject: document.getElementById('subject').value.trim(),
+                message: document.getElementById('message').value.trim()
+            };
+
+            // Gönderiliyor Durumu UI Güncellemesi
+            submitBtn.disabled = true;
+            btnText.textContent = "Gönderiliyor...";
+            btnIcon.className = "fa-solid fa-spinner fa-spin";
+            formStatus.className = "form-status";
+            formStatus.innerText = "";
+            formStatus.style.display = "flex";
+
+            try {
+                // Backend API URL (Lokalde geliştirirken http://localhost:5000)
+                // Sunucuya deploy ettiğinizde buradaki URL'yi güncelleyin (Örn: https://sizinsunucunuz.onrender.com/api/contact)
+                const API_URL = "http://localhost:5000/api/contact"; 
+
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Başarılı
+                    formStatus.innerHTML = `<i class="fa-solid fa-circle-check"></i> Mesajınız başarıyla iletildi. Teşekkürler!`;
+                    formStatus.className = "form-status success";
+                    contactForm.reset();
+                } else {
+                    // Hata (Validasyon veya Sunucu Hatası)
+                    formStatus.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Gönderilemedi: ${result.error || result.message || "Bilinmeyen hata."}`;
+                    formStatus.className = "form-status error";
+                }
+
+            } catch (error) {
+                console.error("Form Hatası:", error);
+                formStatus.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Sunucuya bağlanılamadı. Lütfen backend'in çalıştığından emin olun.`;
+                formStatus.className = "form-status error";
+            } finally {
+                // Butonu Eski Haline Getir
+                submitBtn.disabled = false;
+                btnText.textContent = "Mesajı Gönder";
+                btnIcon.className = "fa-solid fa-paper-plane";
+                
+                // 6 saniye sonra mesajı gizle
+                setTimeout(() => {
+                    if (formStatus.classList.contains('success')) {
+                        formStatus.style.display = 'none';
+                    }
+                }, 6000);
             }
         });
-    }, { threshold: 0.5 });
-
-    skillBars.forEach(bar => {
-        skillObserver.observe(bar);
-    });
+    }
 });
